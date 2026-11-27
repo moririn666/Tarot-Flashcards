@@ -2,25 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Tarot Reference Sheet & Worksheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarot Reference Sheet &amp; Worksheet</title>
+<meta name="description" content="Printable tarot quick reference for all 78 cards, a numerology guide, and a fill-in study worksheet for daily pulls and spreads.">
+<meta name="theme-color" content="#1c1028">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120e1d'/%3E%3Cpath d='M32 8l5.5 18.5L56 32l-18.5 5.5L32 56l-5.5-18.5L8 32l18.5-5.5z' fill='%23e8cc7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Crimson Pro', Georgia, serif;
     background: #f8f3ec;
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,0.10), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(75,45,138,0.05), transparent 70%);
+    background-attachment: fixed;
     color: #2a1f0f;
     line-height: 1.5;
   }
+
+  /* Both menu bars stay together at the top of the screen */
+  .sticky-top { position: sticky; top: 0; z-index: 200; box-shadow: 0 4px 18px rgba(28,16,40,0.18); }
 
   /* NAV TABS */
   .tab-nav {
     background: #1c1028;
     display: flex;
     gap: 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
     border-bottom: 2px solid #c9a84c;
   }
   .tab-btn {
@@ -59,6 +69,12 @@
     text-decoration: none;
   }
   .print-btn:hover { background: #c9a84c; color: #1c1028; }
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-bottom: 1.5rem; }
+  .btn-row .print-btn { margin-bottom: 0; }
+  .print-btn.quiet { background: transparent; color: #8B2A3A; border-color: rgba(139,42,58,0.45); }
+  .print-btn.quiet:hover { background: #8B2A3A; color: #fff; }
+  .save-note { font-size: 0.85rem; font-style: italic; color: #6b5d4a; }
+  button:focus-visible, a:focus-visible, .star:focus-visible { outline: 2px solid #4B2D8A; outline-offset: 2px; }
 
   /* REFERENCE SHEET STYLES */
   h1 {
@@ -103,7 +119,10 @@
   .elem-card p { font-size: 0.85rem; color: #444; }
 
   /* Quick ref table */
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #e0d0c0; background: #fffdf8; box-shadow: 0 2px 10px rgba(42,31,15,0.05); }
   .ref-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table tr.court-start td { border-top: 2px solid #c9a84c; }
   .ref-table th { background: #1c1028; color: #c9a84c; font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.08em; padding: 0.5rem 0.7rem; text-align: left; }
   .ref-table td { padding: 0.45rem 0.7rem; border-bottom: 1px solid #e0d0c0; vertical-align: top; }
   .ref-table tr:nth-child(even) td { background: #faf4ec; }
@@ -131,8 +150,9 @@
     border-radius: 10px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(42,31,15,0.06);
   }
-  .ws-section h2 { font-family: 'Cinzel', serif; color: #4B2D8A; font-size: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #e0d0c0; padding-bottom: 0.5rem; }
+  .ws-section h2 { font-family: 'Cinzel', serif; color: #4B2D8A; font-size: 1rem; margin: 0 0 1rem; border-bottom: 1px solid #e0d0c0; padding-bottom: 0.5rem; }
   .field-label { font-size: 0.82rem; color: #555; font-style: italic; margin-bottom: 0.3rem; }
   .write-line {
     border: none;
@@ -192,20 +212,17 @@
   .rating-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
   .rating-label { font-size: 0.85rem; width: 180px; flex-shrink: 0; }
   .star-rating { display: flex; gap: 0.3rem; }
-  .star { font-size: 1.2rem; color: #e0d0c0; cursor: pointer; transition: color 0.15s; }
+  .star { font-size: 1.2rem; color: #e0d0c0; cursor: pointer; transition: color 0.15s; background: none; border: none; padding: 0 0.1rem; line-height: 1; font-family: inherit; }
   .star:hover, .star.lit { color: #c9a84c; }
 
   /* ── Site-wide nav ── */
   .site-nav {
     width: 100%;
     background: #1c1028;
-    border-bottom: 2px solid #c9a84c;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
     display: flex;
     align-items: center;
     gap: 0;
-    position: sticky;
-    top: 0;
-    z-index: 200;
     padding: 0 1rem;
   }
   .site-nav a {
@@ -218,7 +235,7 @@
     border-bottom: 2px solid transparent;
     transition: all 0.2s;
     white-space: nowrap;
-    margin-bottom: -2px;
+    margin-bottom: -1px;
   }
   .site-nav a:hover { color: #c9a84c; }
   .site-nav a.active { color: #e8cc7a; border-bottom-color: #c9a84c; }
@@ -235,16 +252,42 @@
     padding: 0.65rem 0;
   }
 
-  /* Printable */
+  /* Phones and small tablets */
+  @media (max-width: 760px) {
+    .site-nav { padding: 0 0.3rem; }
+    .site-nav .nav-brand, .site-nav .nav-divider { display: none; }
+    .site-nav a {
+      flex: 1 1 0; white-space: normal; text-align: center;
+      padding: 0.55rem 0.25rem; font-size: 0.6rem; letter-spacing: 0.05em; line-height: 1.4;
+    }
+    .tab-btn { flex: 1 1 0; padding: 0.65rem 0.3rem; font-size: 0.62rem; letter-spacing: 0.05em; line-height: 1.4; }
+    .tab-pane { padding: 1.25rem 1rem; }
+    h1 { font-size: 1.3rem; }
+    .grid-4, .num-grid { grid-template-columns: 1fr 1fr; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0.8rem; }
+    .ws-section { padding: 1.1rem 1rem; }
+    .ref-table.wide { min-width: 680px; }
+    .rating-row { flex-wrap: wrap; gap: 0.15rem 0.5rem; margin-bottom: 0.8rem; }
+    .rating-label { width: 100%; }
+    .star { font-size: 1.6rem; }
+  }
+
+  /* Printing: only the tab you are looking at is printed */
   @media print {
-    .site-nav, .tab-nav, .print-btn { display: none; }
-    .tab-pane { display: block !important; page-break-after: always; padding: 1cm; }
-    .tab-pane:last-child { page-break-after: auto; }
+    .sticky-top, .site-nav, .tab-nav, .print-btn, .btn-row, footer { display: none !important; }
+    body { background: #fff; }
+    .tab-pane { padding: 0; max-width: none; }
+    .table-wrap { overflow: visible; box-shadow: none; }
+    .ref-table.wide { min-width: 0; }
+    .ws-section { box-shadow: none; break-inside: avoid; }
+    .ref-table tr { break-inside: avoid; }
+    h2 { break-after: avoid; }
   }
 </style>
 </head>
 <body>
 
+<div class="sticky-top">
 <nav class="site-nav">
   <span class="nav-brand">✦ TAROT STUDY</span>
   <a href="index.html">🃏 Flashcards</a>
@@ -255,9 +298,10 @@
 </nav>
 
 <div class="tab-nav">
-  <button class="tab-btn active" onclick="showTab('reference')">📋 Quick Reference Sheet</button>
-  <button class="tab-btn" onclick="showTab('numerology')">🔢 Numerology Guide</button>
-  <button class="tab-btn" onclick="showTab('worksheet')">📝 Study Worksheet</button>
+  <button class="tab-btn active" data-tab="reference" onclick="showTab('reference')">📋 Quick Reference Sheet</button>
+  <button class="tab-btn" data-tab="numerology" onclick="showTab('numerology')">🔢 Numerology Guide</button>
+  <button class="tab-btn" data-tab="worksheet" onclick="showTab('worksheet')">📝 Study Worksheet</button>
+</div>
 </div>
 
 <!-- REFERENCE SHEET -->
@@ -286,7 +330,7 @@
   </div>
 
   <h2>✦ Major Arcana — Quick Reference</h2>
-  <table class="ref-table">
+  <div class="table-wrap"><table class="ref-table wide">
     <thead><tr><th>Card</th><th>No.</th><th>Element</th><th>Upright Keywords</th><th>Reversed Keywords</th><th>Key Symbol</th></tr></thead>
     <tbody>
       <tr><td class="card-name">The Fool</td><td>0</td><td>Air</td><td class="upright-kw">Beginnings, innocence, adventure, leap of faith</td><td class="reversed-kw">Recklessness, naivety, holding back</td><td>Cliff edge + dog</td></tr>
@@ -312,10 +356,10 @@
       <tr><td class="card-name">Judgement</td><td>XX</td><td>Pluto/Fire</td><td class="upright-kw">Awakening, reckoning, absolution, higher calling</td><td class="reversed-kw">Refusing the call, self-doubt, not learning</td><td>Angel's trumpet</td></tr>
       <tr><td class="card-name">The World</td><td>XXI</td><td>Saturn/Earth</td><td class="upright-kw">Completion, wholeness, accomplishment, integration</td><td class="reversed-kw">Incomplete cycles, shortcuts taken</td><td>Laurel oval, dancing figure</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2 style="margin-top:2rem">🔥 Wands Quick Reference</h2>
-  <table class="ref-table">
+  <div class="table-wrap"><table class="ref-table">
     <thead><tr><th>Card</th><th>Upright</th><th>Reversed</th></tr></thead>
     <tbody>
       <tr><td class="card-name">Ace of Wands</td><td class="upright-kw">Inspiration, new beginnings, creative spark, potential</td><td class="reversed-kw">Delays, creative block, lost motivation</td></tr>
@@ -328,11 +372,15 @@
       <tr><td class="card-name">Eight of Wands</td><td class="upright-kw">Speed, action, swift movement, messages</td><td class="reversed-kw">Delays, frustration, missed windows</td></tr>
       <tr><td class="card-name">Nine of Wands</td><td class="upright-kw">Resilience, last stand, courage, almost there</td><td class="reversed-kw">Exhaustion, paranoia, walls too high, giving up</td></tr>
       <tr><td class="card-name">Ten of Wands</td><td class="upright-kw">Burden, responsibility, hard work, completion ahead</td><td class="reversed-kw">Delegation needed, resentment, releasing load</td></tr>
+      <tr class="court-start"><td class="card-name">Page of Wands</td><td class="upright-kw">Enthusiasm, discovery, new ideas, daring to begin</td><td class="reversed-kw">Procrastination, all spark no direction, fragile ideas</td></tr>
+      <tr><td class="card-name">Knight of Wands</td><td class="upright-kw">Energy, passion, adventure, bold momentum</td><td class="reversed-kw">Recklessness, anger, scattered energy, unfinished starts</td></tr>
+      <tr><td class="card-name">Queen of Wands</td><td class="upright-kw">Confidence, courage, independence, magnetism</td><td class="reversed-kw">Demanding, jealous, burned out, creative block</td></tr>
+      <tr><td class="card-name">King of Wands</td><td class="upright-kw">Leadership, vision, entrepreneurship, honor</td><td class="reversed-kw">Impulsive, overbearing, impossible standards</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2 style="margin-top:1.5rem">💧 Cups Quick Reference</h2>
-  <table class="ref-table">
+  <div class="table-wrap"><table class="ref-table">
     <thead><tr><th>Card</th><th>Upright</th><th>Reversed</th></tr></thead>
     <tbody>
       <tr><td class="card-name">Ace of Cups</td><td class="upright-kw">New love, emotion, creativity, compassion, overflow</td><td class="reversed-kw">Blocked emotion, self-love needed, closed heart</td></tr>
@@ -345,11 +393,15 @@
       <tr><td class="card-name">Eight of Cups</td><td class="upright-kw">Walking away, seeking meaning, spiritual journey</td><td class="reversed-kw">Fear of moving on, returning to the wrong thing</td></tr>
       <tr><td class="card-name">Nine of Cups</td><td class="upright-kw">Contentment, wish fulfilled, satisfaction, gratitude</td><td class="reversed-kw">Inner happiness missing, material contentment hollow</td></tr>
       <tr><td class="card-name">Ten of Cups</td><td class="upright-kw">Divine love, family harmony, fulfillment, alignment</td><td class="reversed-kw">Broken home, false happiness, misaligned values</td></tr>
+      <tr class="court-start"><td class="card-name">Page of Cups</td><td class="upright-kw">Creative opportunity, intuitive messages, curiosity, wonder</td><td class="reversed-kw">Emotional immaturity, creative block, escapism</td></tr>
+      <tr><td class="card-name">Knight of Cups</td><td class="upright-kw">Romance, charm, following the heart, creativity</td><td class="reversed-kw">Moodiness, jealousy, unrealistic expectations</td></tr>
+      <tr><td class="card-name">Queen of Cups</td><td class="upright-kw">Compassion, emotional intelligence, intuition, caring</td><td class="reversed-kw">Insecurity, giving too much, co-dependency</td></tr>
+      <tr><td class="card-name">King of Cups</td><td class="upright-kw">Emotional balance, diplomacy, compassion, calm mastery</td><td class="reversed-kw">Emotional manipulation, repressed feelings, moodiness</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2 style="margin-top:1.5rem">💨 Swords Quick Reference</h2>
-  <table class="ref-table">
+  <div class="table-wrap"><table class="ref-table">
     <thead><tr><th>Card</th><th>Upright</th><th>Reversed</th></tr></thead>
     <tbody>
       <tr><td class="card-name">Ace of Swords</td><td class="upright-kw">Clarity, breakthrough, sharp mind, truth</td><td class="reversed-kw">Confusion, misused intellect, chaos</td></tr>
@@ -362,11 +414,15 @@
       <tr><td class="card-name">Eight of Swords</td><td class="upright-kw">Mental restriction, victim mindset, self-imposed limits</td><td class="reversed-kw">Freedom realized, self-acceptance, new perspective</td></tr>
       <tr><td class="card-name">Nine of Swords</td><td class="upright-kw">Anxiety, worry, fear, nightmares, despair</td><td class="reversed-kw">Hope emerging, reaching out, the worst over</td></tr>
       <tr><td class="card-name">Ten of Swords</td><td class="upright-kw">Painful ending, rock bottom, betrayal, release</td><td class="reversed-kw">Recovery beginning, refusing to release what ended</td></tr>
+      <tr class="court-start"><td class="card-name">Page of Swords</td><td class="upright-kw">Curiosity, new ideas, thirst for knowledge, watchfulness</td><td class="reversed-kw">Haste, all talk no action, gossip</td></tr>
+      <tr><td class="card-name">Knight of Swords</td><td class="upright-kw">Ambition, drive, directness, charging toward truth</td><td class="reversed-kw">No direction, recklessness, scattered thinking</td></tr>
+      <tr><td class="card-name">Queen of Swords</td><td class="upright-kw">Independence, clear boundaries, unbiased judgment</td><td class="reversed-kw">Coldness, bitterness, easily influenced</td></tr>
+      <tr><td class="card-name">King of Swords</td><td class="upright-kw">Mental clarity, intellect, authority, truth</td><td class="reversed-kw">Manipulation, tyranny, cold calculation</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2 style="margin-top:1.5rem">🌱 Pentacles Quick Reference</h2>
-  <table class="ref-table">
+  <div class="table-wrap"><table class="ref-table">
     <thead><tr><th>Card</th><th>Upright</th><th>Reversed</th></tr></thead>
     <tbody>
       <tr><td class="card-name">Ace of Pentacles</td><td class="upright-kw">New financial opportunity, manifestation, security</td><td class="reversed-kw">Missed opportunity, scarcity mindset</td></tr>
@@ -379,12 +435,17 @@
       <tr><td class="card-name">Eight of Pentacles</td><td class="upright-kw">Diligence, mastery, craftsmanship, dedication</td><td class="reversed-kw">Perfectionism, lack of focus, misdirected effort</td></tr>
       <tr><td class="card-name">Nine of Pentacles</td><td class="upright-kw">Luxury, abundance, independence, self-sufficiency</td><td class="reversed-kw">Self-worth tied to wealth, living beyond means</td></tr>
       <tr><td class="card-name">Ten of Pentacles</td><td class="upright-kw">Legacy, wealth, family security, long-term success</td><td class="reversed-kw">Financial failure, empty legacy, money over soul</td></tr>
+      <tr class="court-start"><td class="card-name">Page of Pentacles</td><td class="upright-kw">Study, skill building, manifestation, new opportunity</td><td class="reversed-kw">Procrastination, lack of progress, missed lessons</td></tr>
+      <tr><td class="card-name">Knight of Pentacles</td><td class="upright-kw">Hard work, reliability, routine, responsibility</td><td class="reversed-kw">Boredom, stuck in routine, perfectionism</td></tr>
+      <tr><td class="card-name">Queen of Pentacles</td><td class="upright-kw">Practical nurturing, abundance, home, resourcefulness</td><td class="reversed-kw">Smothering, self-neglect, work-life imbalance</td></tr>
+      <tr><td class="card-name">King of Pentacles</td><td class="upright-kw">Prosperity, security, abundance, lasting leadership</td><td class="reversed-kw">Status obsession, materialism, poor money sense</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </div>
 
 <!-- NUMEROLOGY GUIDE -->
 <div class="tab-pane" id="tab-numerology">
+  <button class="print-btn" onclick="window.print()">⊕ Print This Guide</button>
   <h1>🔢 Tarot Numerology Guide</h1>
   <p class="subtitle">Numbers carry meaning across every suit — understand the number and you understand the card's stage</p>
 
@@ -409,7 +470,7 @@
   <h2>Reading Numerology Across Suits</h2>
   <p style="font-size:0.95rem; margin-bottom:1rem; color:#444;">Each number carries the same <em>stage of a journey</em> across all four elements. The <strong>number</strong> tells you <em>where</em> you are in the process. The <strong>suit</strong> tells you <em>which domain of life</em> that stage is playing out in.</p>
 
-  <table class="ref-table">
+  <div class="table-wrap"><table class="ref-table wide">
     <thead><tr><th>No.</th><th>Theme</th><th>Wands (Fire)</th><th>Cups (Water)</th><th>Swords (Air)</th><th>Pentacles (Earth)</th></tr></thead>
     <tbody>
       <tr><td><strong>1/Ace</strong></td><td>Pure seed</td><td>Creative spark</td><td>Emotional opening</td><td>Mental clarity</td><td>Material opportunity</td></tr>
@@ -423,11 +484,16 @@
       <tr><td><strong>9</strong></td><td>Near completion</td><td>Last stand, resilience</td><td>Wish fulfilled</td><td>Anxiety, dark night</td><td>Luxury, independence</td></tr>
       <tr><td><strong>10</strong></td><td>Full cycle</td><td>Burden, completion</td><td>Divine love, family</td><td>Rock bottom, ending</td><td>Legacy, dynasty</td></tr>
     </tbody>
-  </table>
+  </table></div>
 </div>
 
 <!-- WORKSHEET -->
 <div class="tab-pane" id="tab-worksheet">
+  <div class="btn-row">
+    <button class="print-btn" onclick="window.print()">⊕ Print This Worksheet</button>
+    <button class="print-btn quiet" onclick="clearWorksheet()">✕ Clear My Answers</button>
+    <span class="save-note" id="saveNote">Your answers save by themselves in this browser.</span>
+  </div>
   <h1>📝 Tarot Study Worksheet</h1>
   <p class="subtitle">Use daily for card pulls, spreads, and reflections · All fields are fillable</p>
 
@@ -534,11 +600,18 @@
 </div>
 
 <script>
+// Small helper: saving can fail in private windows, so never let it break the page
+const store = {
+  get(k, fallback){ try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch(e){ return fallback; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} },
+};
+
 function showTab(id) {
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  event.target.classList.add('active');
+  if (!document.getElementById('tab-' + id)) id = 'reference';
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  store.set('tarotWorksheet.tab', id);
 }
 
 // Star ratings
@@ -557,7 +630,15 @@ const ratingItems = [
 ];
 
 const ratingArea = document.getElementById('ratingArea');
-ratingItems.forEach(item => {
+let ratings = store.get('tarotWorksheet.ratings', {});
+function paintStars(starsEl, val) {
+  starsEl.querySelectorAll('.star').forEach(st => {
+    const on = parseInt(st.dataset.val) <= val;
+    st.classList.toggle('lit', on);
+    st.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+ratingItems.forEach((item, idx) => {
   const row = document.createElement('div');
   row.className = 'rating-row';
   const label = document.createElement('span');
@@ -566,22 +647,48 @@ ratingItems.forEach(item => {
   const stars = document.createElement('div');
   stars.className = 'star-rating';
   for (let i = 1; i <= 5; i++) {
-    const s = document.createElement('span');
+    const s = document.createElement('button');
+    s.type = 'button';
     s.className = 'star';
     s.textContent = '★';
     s.dataset.val = i;
+    s.setAttribute('aria-label', `${item}: ${i} of 5`);
     s.onclick = function() {
-      const val = parseInt(this.dataset.val);
-      this.parentNode.querySelectorAll('.star').forEach(st => {
-        st.classList.toggle('lit', parseInt(st.dataset.val) <= val);
-      });
+      // clicking the same star again clears the row
+      const val = ratings[idx] === i ? 0 : i;
+      ratings[idx] = val;
+      paintStars(stars, val);
+      store.set('tarotWorksheet.ratings', ratings);
     };
     stars.appendChild(s);
   }
   row.appendChild(label);
   row.appendChild(stars);
   ratingArea.appendChild(row);
+  paintStars(stars, ratings[idx] || 0);
 });
+
+// Worksheet answers are kept in this browser, so a refresh does not wipe them
+const fields = Array.from(document.querySelectorAll('#tab-worksheet input.write-line, #tab-worksheet textarea.write-area'));
+let answers = store.get('tarotWorksheet.answers', {});
+fields.forEach((el, i) => {
+  if (answers[i]) el.value = answers[i];
+  el.addEventListener('input', () => {
+    answers[i] = el.value;
+    store.set('tarotWorksheet.answers', answers);
+  });
+});
+
+function clearWorksheet() {
+  if (!confirm('Clear everything you typed on this worksheet, and the star ratings? This cannot be undone.')) return;
+  answers = {}; ratings = {};
+  store.del('tarotWorksheet.answers'); store.del('tarotWorksheet.ratings');
+  fields.forEach(el => { el.value = ''; });
+  document.querySelectorAll('.star-rating').forEach(st => paintStars(st, 0));
+}
+
+// Open on the tab you used last
+showTab(store.get('tarotWorksheet.tab', 'reference'));
 </script>
 
 <footer style="

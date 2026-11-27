@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
 <title>The Fool's Journey · Tarot Study</title>
+<meta name="description" content="The Fool's Journey: the 22 Major Arcana cards of the Rider-Waite-Smith tarot told as one continuous story, card by card.">
+<meta name="theme-color" content="#080610">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120e1d'/%3E%3Cpath d='M32 8l5.5 18.5L56 32l-18.5 5.5L32 56l-5.5-18.5L8 32l18.5-5.5z' fill='%23e8cc7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -150,6 +155,8 @@
     opacity: 0;
     animation: fadeUp 1s ease 0.9s forwards;
     filter: sepia(6%) contrast(1.05);
+    aspect-ratio: auto 11 / 19;
+    background: linear-gradient(135deg,#1a1230,#231940);
   }
 
   .scroll-cue {
@@ -259,9 +266,58 @@
     filter: sepia(5%) contrast(1.04);
     display: block;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
-    /* allow Wikimedia images to load without referrer block */
-    content-visibility: auto;
+    /* hold the card's space before the picture arrives, so the text does not jump */
+    aspect-ratio: auto 11 / 19;
+    height: auto;
+    background: linear-gradient(135deg,#1a1230,#231940);
   }
+  /* shown in place of a picture that could not load */
+  .img-fallback {
+    width: 100%; aspect-ratio: 11 / 19;
+    border-radius: 10px; border: 2px solid rgba(201,168,76,0.3);
+    background: linear-gradient(135deg,#1a1230,#231940);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+    font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.14em;
+    color: var(--gold); text-align: center; padding: 0.8rem; text-transform: uppercase;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+  }
+  .img-fallback::before { content: '✦'; font-size: 1.6rem; opacity: 0.5; }
+  .hero .img-fallback { width: min(180px, 45vw); margin-bottom: 2.5rem; }
+
+  /* ── Reading progress line (fills as you scroll) ── */
+  .read-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--lavender));
+    z-index: 300; pointer-events: none;
+  }
+
+  /* ── Chapter jump links ── */
+  .chapter-jump {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+    margin: 0 auto; padding: 0 1.5rem; max-width: 720px;
+  }
+  .chapter-jump a {
+    font-family: 'Cinzel', serif; font-size: 0.66rem; letter-spacing: 0.1em;
+    color: var(--muted); text-decoration: none;
+    border: 1px solid var(--border); border-radius: 18px;
+    padding: 0.45rem 1rem; transition: all 0.2s;
+  }
+  .chapter-jump a:hover { color: var(--gold2); border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .chapter-jump a span { color: var(--gold); margin-right: 0.35rem; }
+  .chapter-header { scroll-margin-top: 3rem; }
+
+  /* ── Back to top ── */
+  .to-top {
+    position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 150;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(16,12,28,0.9); border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold2); font-size: 1rem; cursor: pointer;
+    opacity: 0; pointer-events: none; transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  .to-top:hover { background: rgba(201,168,76,0.15); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
   .card-img-col img:hover {
     transform: translateY(-4px) scale(1.02);
     box-shadow: 0 24px 60px rgba(0,0,0,0.7), 0 0 30px rgba(201,168,76,0.15);
@@ -458,6 +514,25 @@
     .card-entry.reverse .card-number-badge { margin-left: 0; }
     .card-entry.reverse .card-keywords { justify-content: flex-start; }
     .card-entry.reverse .card-lesson::before { left: -1.5rem; right: auto; }
+
+    /* the three links share the width instead of running off the side */
+    .site-nav { padding: 0 0.3rem; }
+    .site-nav .nav-brand, .site-nav .nav-divider { display: none; }
+    .site-nav a {
+      flex: 1 1 0; white-space: normal; text-align: center;
+      padding: 0.55rem 0.25rem; font-size: 0.6rem; letter-spacing: 0.05em; line-height: 1.4;
+    }
+    .hero { padding: 3rem 1.25rem; }
+    .intro-section { padding: 3.5rem 1.25rem 2rem; }
+    .closing-quote { padding: 1.2rem 1rem; font-size: 1.15rem; }
+  }
+
+  /* Respect the "reduce motion" setting on the device */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    .hero-eyebrow, .hero-title, .hero-subtitle, .hero-fool-img, .scroll-cue { opacity: 1; }
+    .card-entry { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -472,6 +547,9 @@
   <a href="worksheet.html">📋 Reference & Worksheet</a>
 </nav>
 
+<div class="read-progress" id="readProgress"></div>
+<button class="to-top" id="toTop" aria-label="Back to top" title="Back to top">↑</button>
+
 <!-- Stars -->
 <div class="stars" id="stars"></div>
 
@@ -484,10 +562,10 @@
   <img class="hero-fool-img"
     src="https://archive.org/download/rider-waite-tarot/major_arcana_fool.png"
     alt="The Fool" />
-  <div class="scroll-cue">
+  <a class="scroll-cue" href="#chapter-1" style="text-decoration:none">
     <span>Begin the journey</span>
     <div class="scroll-arrow"></div>
-  </div>
+  </a>
 </section>
 
 <!-- Intro -->
@@ -497,10 +575,16 @@
   <p>It is your story. It has always been your story.</p>
 </section>
 
+<nav class="chapter-jump" aria-label="Jump to a chapter">
+  <a href="#chapter-1"><span>I</span>Into the World</a>
+  <a href="#chapter-2"><span>II</span>The Inner Teachers</a>
+  <a href="#chapter-3"><span>III</span>The Dark Night &amp; The Dawn</a>
+</nav>
+
 <div class="section-divider"></div>
 
 <!-- ════ CHAPTER ONE ════ -->
-<div class="chapter-header">
+<div class="chapter-header" id="chapter-1">
   <span class="chapter-label">Chapter One · Cards 0–VII</span>
   <h2 class="chapter-title">Into the World</h2>
   <p class="chapter-desc">The Fool enters the material world and meets the great outer teachers — the forces of creation, authority, wisdom and will.</p>
@@ -512,14 +596,14 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_fool.png" alt="The Fool" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_fool.png" alt="The Fool" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · 0</span></div>
       <div class="card-name">The Fool</div>
       <div class="card-tagline">"Before the beginning, there is only possibility."</div>
       <p class="card-story">Our hero stands at the edge of a cliff, face turned toward the sun, a small bag of belongings on his shoulder and a white rose in his hand. He is about to step off into the void — not from ignorance, but from a kind of divine trust. The little dog beside him barks a warning. He does not hear it, or perhaps he hears it and leaps anyway.</p>
-      <p class="card-story">This is how every great journey begins. Not with certainty, but with <em>faith</em>. The Fool carries zero — he is pure potential, unconditioned by experience, unburden by the past. He is all of us before life shapes us.</p>
+      <p class="card-story">This is how every great journey begins. Not with certainty, but with <em>faith</em>. The Fool carries zero — he is pure potential, unconditioned by experience, unburdened by the past. He is all of us before life shapes us.</p>
       <div class="card-lesson">The courage to begin is its own kind of wisdom. Every master was once a beginner who simply refused to stop.</div>
       <div class="card-keywords">
         <span class="kw">BEGINNINGS</span><span class="kw">FAITH</span><span class="kw">SPONTANEITY</span><span class="kw">POTENTIAL</span><span class="kw">INNOCENCE</span>
@@ -533,7 +617,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_magician.png" alt="The Magician" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_magician.png" alt="The Magician" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · I</span></div>
@@ -554,7 +638,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_priestess.png" alt="The High Priestess" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_priestess.png" alt="The High Priestess" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · II</span></div>
@@ -575,7 +659,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_empress.png" alt="The Empress" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_empress.png" alt="The Empress" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · III</span></div>
@@ -596,7 +680,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_emperor.png" alt="The Emperor" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_emperor.png" alt="The Emperor" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · IV</span></div>
@@ -617,7 +701,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_hierophant.png" alt="The Hierophant" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_hierophant.png" alt="The Hierophant" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · V</span></div>
@@ -638,7 +722,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_lovers.png" alt="The Lovers" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_lovers.png" alt="The Lovers" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · VI</span></div>
@@ -659,7 +743,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_chariot.png" alt="The Chariot" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_chariot.png" alt="The Chariot" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · VII</span></div>
@@ -679,7 +763,7 @@
 <div class="section-divider"></div>
 
 <!-- ════ CHAPTER TWO ════ -->
-<div class="chapter-header">
+<div class="chapter-header" id="chapter-2">
   <span class="chapter-label">Chapter Two · Cards VIII–XIV</span>
   <h2 class="chapter-title">The Inner Teachers</h2>
   <p class="chapter-desc">The outer world has given The Fool what it can. Now the real work begins — the journey inward, where the greatest teachers are not figures on thrones but truths within.</p>
@@ -691,7 +775,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_strength.png" alt="Strength" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_strength.png" alt="Strength" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · VIII</span></div>
@@ -712,7 +796,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_hermit.png" alt="The Hermit" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_hermit.png" alt="The Hermit" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · IX</span></div>
@@ -733,7 +817,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_fortune.png" alt="Wheel of Fortune" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_fortune.png" alt="Wheel of Fortune" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · X</span></div>
@@ -754,7 +838,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_justice.png" alt="Justice" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_justice.png" alt="Justice" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XI</span></div>
@@ -775,7 +859,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_hanged.png" alt="The Hanged Man" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_hanged.png" alt="The Hanged Man" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XII</span></div>
@@ -796,7 +880,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_death.png" alt="Death" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_death.png" alt="Death" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XIII</span></div>
@@ -817,7 +901,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_temperance.png" alt="Temperance" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_temperance.png" alt="Temperance" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XIV</span></div>
@@ -837,7 +921,7 @@
 <div class="section-divider"></div>
 
 <!-- ════ CHAPTER THREE ════ -->
-<div class="chapter-header">
+<div class="chapter-header" id="chapter-3">
   <span class="chapter-label">Chapter Three · Cards XV–XXI</span>
   <h2 class="chapter-title">The Dark Night & The Dawn</h2>
   <p class="chapter-desc">The final trial. The Fool must face the deepest shadows — and in doing so, discover the light that was always there, waiting.</p>
@@ -849,7 +933,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_devil.png" alt="The Devil" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_devil.png" alt="The Devil" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XV</span></div>
@@ -870,7 +954,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_tower.png" alt="The Tower" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_tower.png" alt="The Tower" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XVI</span></div>
@@ -891,7 +975,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_star.png" alt="The Star" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_star.png" alt="The Star" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XVII</span></div>
@@ -912,7 +996,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_moon.png" alt="The Moon" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_moon.png" alt="The Moon" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XVIII</span></div>
@@ -933,7 +1017,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_sun.png" alt="The Sun" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_sun.png" alt="The Sun" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XIX</span></div>
@@ -954,7 +1038,7 @@
   <div class="card-entry reverse" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_judgement.png" alt="Judgement" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_judgement.png" alt="Judgement" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XX</span></div>
@@ -975,7 +1059,7 @@
   <div class="card-entry" data-scroll>
     <div class="card-img-col">
       <div class="card-glow"></div>
-      <img src="https://archive.org/download/rider-waite-tarot/major_arcana_world.png" alt="The World" />
+      <img loading="lazy" decoding="async" src="https://archive.org/download/rider-waite-tarot/major_arcana_world.png" alt="The World" />
     </div>
     <div class="card-text-col">
       <div class="card-number-badge"><span class="badge-num">CARD · XXI</span></div>
@@ -1070,6 +1154,30 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll('[data-scroll]').forEach(el => observer.observe(el));
+
+// ── If a card picture cannot load, show a tidy name plate instead of a broken image ──
+document.querySelectorAll('.card-img-col img, .hero-fool-img').forEach(img => {
+  const swap = () => {
+    const d = document.createElement('div');
+    d.className = 'img-fallback';
+    d.textContent = img.alt;
+    img.replaceWith(d);
+  };
+  if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') swap();
+  else img.addEventListener('error', swap, { once: true });
+});
+
+// ── Reading progress line + back-to-top button ──
+const bar = document.getElementById('readProgress');
+const toTop = document.getElementById('toTop');
+function onScroll(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+  toTop.classList.toggle('show', window.scrollY > window.innerHeight);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 </script>
 </body>
 </html>
